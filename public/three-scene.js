@@ -11,11 +11,11 @@ function AnimeKnot() {
     if (!ref.current) return;
     ref.current.rotation.x += delta * 0.28;
     ref.current.rotation.y += delta * 0.42;
-    ref.current.position.y = Math.sin(state.clock.elapsedTime * 1.2) * 0.08;
+    ref.current.position.y = 0.72 + Math.sin(state.clock.elapsedTime * 1.2) * 0.08;
   });
   return h(
     "mesh",
-    { ref, position: [0, 0.05, -0.4] },
+    { ref, position: [-1.25, 0.72, -0.2], scale: 1.18 },
     h("torusKnotGeometry", { args: [1.18, 0.32, 180, 24] }),
     h("meshStandardMaterial", { color: "#7c4dff", roughness: 0.22, metalness: 0.35, emissive: "#7c4dff", emissiveIntensity: 0.16 })
   );
@@ -35,13 +35,13 @@ function Rings() {
     h(
       "mesh",
       { ref: a, rotation: [Math.PI / 2.35, 0, 0] },
-      h("torusGeometry", { args: [1.95, 0.018, 12, 180] }),
+      h("torusGeometry", { args: [2.35, 0.022, 12, 180] }),
       h("meshBasicMaterial", { color: "#ff6fae", transparent: true, opacity: 0.72 })
     ),
     h(
       "mesh",
       { ref: b, rotation: [Math.PI / 4, Math.PI / 3, 0] },
-      h("torusGeometry", { args: [2.25, 0.014, 12, 180] }),
+      h("torusGeometry", { args: [2.65, 0.018, 12, 180] }),
       h("meshBasicMaterial", { color: "#38bdf8", transparent: true, opacity: 0.55 })
     )
   );
