@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco AI - 3D Girl Assistant</title>
+  <meta name="description" content="Eco AI is a 3D anime girl AI assistant with chat, coding help, prompting, and a sweet ElevenLabs female voice." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="topbar">
+    <div class="brand"><span class="logo">✦</span><div><strong>Eco AI</strong><small>3D GIRL ASSISTANT</small></div></div>
+    <nav><a href="#chat">Chat</a><a href="#features">Features</a><a href="#voice">Voice</a></nav>
+    <button id="ownerButton" class="pill-btn" type="button">Unlock Owner Mode</button>
+  </header>
+
+  <main class="layout">
+    <section class="hero panel">
+      <div class="eyebrow">KAWAII 3D AI FRIEND</div>
+      <h1>Meet Eco, your sweet 3D AI girl assistant.</h1>
+      <p>Ask questions, build websites, write code, create image prompts, and hear Eco reply in a soft female voice with ElevenLabs.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#chat">Start chatting</a>
+        <button id="helloVoice" class="secondary" type="button">Hear Eco say hello</button>
+      </div>
+      <div class="stats"><span>OpenRouter chat</span><span>ElevenLabs voice</span><span>React Three Fiber 3D</span></div>
+    </section>
+
+    <section class="girl-stage panel" data-state="idle" aria-label="Eco 3D assistant stage">
+      <div id="r3fRoot" aria-hidden="true"></div>
+      <div class="girl-card">
+        <div class="hair"></div><div class="face"><div class="eyes"><i></i><i></i></div><div class="blush left"></div><div class="blush right"></div><div class="mouth"></div></div>
+        <div class="body"></div>
+      </div>
+      <div class="floating-label label-top">ECO-CHAN</div>
+      <div class="floating-label label-bottom">3D ANIME MODE</div>
+      <div id="avatarStatus" class="avatar-status">Eco is listening</div>
+      <div id="ownerBadge" class="owner-badge" hidden>Owner Mode active <button id="lockButton" type="button">Lock</button></div>
+    </section>
+
+    <section id="chat" class="chat-panel panel">
+      <div class="chat-head"><div><h2>Chat with Eco</h2><p id="providerLine">Checking AI status...</p></div><label class="voice-toggle"><input id="voiceToggle" type="checkbox" checked /> Voice replies</label></div>
+      <div id="messages" class="messages"></div>
+      <form id="chatForm" class="composer">
+        <button id="micButton" type="button" aria-label="Voice input">🎙</button>
+        <textarea id="messageInput" rows="1" placeholder="Ask Eco anything..."></textarea>
+        <button class="send" type="submit">Send</button>
+      </form>
+      <div class="chat-tools"><button id="clearButton" type="button">Clear chat</button><button id="exportButton" type="button">Export chat</button></div>
+    </section>
+
+    <section id="features" class="features panel">
+      <h2>What Eco can do</h2>
+      <div class="feature-grid">
+        <article><h3>Answer questions</h3><p>Simple answers for study, life, tech, and ideas.</p></article>
+        <article><h3>Help with coding</h3><p>Write code, fix errors, and explain step by step.</p></article>
+        <article><h3>Make prompts</h3><p>Create image, video, and AI prompts in seconds.</p></article>
+        <article><h3>Build websites</h3><p>Plan pages, sections, colors, and copy for your site.</p></article>
+      </div>
+    </section>
+
+    <section id="voice" class="voice-panel panel">
+      <h2>Sweet female voice</h2>
+      <p>Eco uses ElevenLabs when the server has <code>ELEVENLABS_API_KEY</code> and <code>ELEVENLABS_VOICE_ID</code>. If ElevenLabs is not ready, Eco uses a soft browser female voice.</p>
+      <button id="testVoice" class="secondary" type="button">Test Eco voice</button>
+    </section>
+  </main>
+
+  <dialog id="ownerDialog">
+    <form method="dialog" class="owner-box">
+      <h2>Owner Mode</h2>
+      <p>Enter the private owner code set on the server. It is checked by the server and is not saved in your browser.</p>
+      <input id="ownerToken" type="password" placeholder="Owner code" autocomplete="current-password" />
+      <div><button id="unlockButton" class="primary" type="button">Unlock</button><button class="secondary">Close</button></div>
+      <p id="ownerMessage"></p>
+    </form>
+  </dialog>
+
+  <footer>Created and developed by Rishikesh Singh · Eco AI Anime Edition</footer>
+  <script src="config.js"></script>
+  <script type="importmap">{"imports":{"react":"https://esm.sh/react@19.2.0","react-dom/client":"https://esm.sh/react-dom@19.2.0/client?deps=react@19.2.0","three":"https://esm.sh/three@0.172.0","@react-three/fiber":"https://esm.sh/@react-three/fiber@9.3.0?deps=react@19.2.0,react-dom@19.2.0,three@0.172.0"}}</script>
+  <script type="module" src="three-scene.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
