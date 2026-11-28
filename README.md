@@ -14,6 +14,7 @@ Eco AI is a detailed 3D anime girl AI assistant website created by **Rishikesh S
 - Owner Mode with a private server-side owner code
 - Chat history, copy buttons, clear chat, and export chat
 - Mobile-friendly anime design
+- Retro UI, Magic UI, SmoothUI, and unlumen-inspired polish with a Retro mode toggle
 
 ## Run locally
 

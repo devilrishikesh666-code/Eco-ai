@@ -82,3 +82,12 @@ document.getElementById("lockButton").addEventListener("click", () => { ownerTok
 window.addEventListener("pagehide", () => { ownerToken = ""; });
 
 render(); status(); avatarGreeting();
+
+
+const themeButton = document.getElementById("themeButton");
+themeButton?.addEventListener("click", () => {
+  document.body.classList.toggle("retro-mode");
+  themeButton.textContent = document.body.classList.contains("retro-mode") ? "Anime mode" : "Retro mode";
+});
+const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle("revealed", entry.isIntersecting)), { threshold: 0.12 });
+document.querySelectorAll(".panel, .feature-grid article").forEach((el) => { el.classList.add("reveal"); revealObserver.observe(el); });
